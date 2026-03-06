@@ -1,0 +1,35 @@
+plugin: brave-search
+description: Search the web using Brave Search API
+
+packages:
+  - action: search
+    description: >
+      Search the web using Brave Search. Returns web search results
+      including titles, URLs, and descriptions.
+    method: GET
+    url: "https://api.search.brave.com/res/v1/web/search?q={{args.query}}&count={{args.count}}&country={{args.country}}&search_lang={{args.language}}&ui_lang={{args.ui_lang}}&freshness={{args.freshness}}"
+    headers:
+      Accept: application/json
+      Accept-Encoding: gzip
+      X-Subscription-Token: "{{env.BRAVE_API_KEY}}"
+    required_env:
+      - BRAVE_API_KEY
+    parameters:
+      - name: query
+        description: The search query string
+        required: true
+      - name: count
+        description: Number of results to return (1-20, default 20)
+        required: false
+      - name: country
+        description: 2-character country code for localized results (e.g. US, DE, GB)
+        required: false
+      - name: language
+        description: ISO 639-1 language code for content language filtering (e.g. en, de, fr)
+        required: false
+      - name: ui_lang
+        description: Language preference for response metadata (e.g. en-US, de-DE)
+        required: false
+      - name: freshness
+        description: "Time filter for results: pd (past day), pw (past week), pm (past month), py (past year), or date range YYYY-MM-DDtoYYYY-MM-DD"
+        required: false
