@@ -10,7 +10,6 @@ packages:
     url: "https://api.search.brave.com/res/v1/web/search?q={{args.query}}&count={{args.count}}&country={{args.country}}&search_lang={{args.language}}&ui_lang={{args.ui_lang}}&freshness={{args.freshness}}"
     headers:
       Accept: application/json
-      Accept-Encoding: gzip
       X-Subscription-Token: "{{env.BRAVE_API_KEY}}"
     required_env:
       - BRAVE_API_KEY
